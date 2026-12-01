@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
+import { marked } from 'marked';
 
 const projects = (await getCollection('projects', ({ data }) => !data.hidden)).sort((a, b) => a.data.order - b.data.order);
 const items = await Promise.all(
@@ -10,8 +11,9 @@ const items = await Promise.all(
 
 <!--
   A list of project titles in large type. Clicking a title opens the project right below it:
-  the text first, the photo as a smaller supporting picture (beside the text on wide screens, below it on phones).
+  a small photo on the left and the text beside it on wide screens (photo above the text on phones).
   Opening one project closes the one that was open (name="projekte").
+  A project can also hold a list of entries (e.g. single films), each with its own photo and text.
 -->
 <ol class="projects">
   {
@@ -22,18 +24,39 @@ const items = await Promise.all(
             <span class="title">{data.title}</span>
           </summary>
           <div class:list={['project-body', { 'has-image': data.image }]}>
-            <div class="project-text">
-              <Content />
-            </div>
             {data.image && (
               <Image
                 src={data.image}
                 alt={data.imageAlt}
                 widths={[400, 600, 900]}
-                sizes="(max-width: 600px) 90vw, 28vw"
+                sizes="(max-width: 600px) 90vw, 16vw"
                 class="project-image"
               />
             )}
+            <div class="project-text">
+              <Content />
+              {data.entries.length > 0 && (
+                <ul class="entries">
+                  {data.entries.map((entry) => (
+                    <li class:list={['entry', { 'has-image': entry.image }]}>
+                      {entry.image && (
+                        <Image
+                          src={entry.image}
+                          alt={entry.imageAlt}
+                          widths={[300, 500, 800]}
+                          sizes="(max-width: 600px) 90vw, 16vw"
+                          class="entry-image"
+                        />
+                      )}
+                      <div class="entry-text">
+                        <h3>{entry.title}</h3>
+                        <Fragment set:html={marked.parse(entry.text)} />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
         </details>
       </li>
@@ -66,11 +89,11 @@ const items = await Promise.all(
     list-style: none;
   }
   /* lines between projects start at the text and run on to the right edge of the section */
-  .projects li {
+  .projects > li {
     position: relative;
   }
-  .projects li::after,
-  .projects li:first-child::before {
+  .projects > li::after,
+  .projects > li:first-child::before {
     content: '';
     position: absolute;
     left: 0;
@@ -79,7 +102,7 @@ const items = await Promise.all(
     height: 2px;
     background: var(--line);
   }
-  .projects li:first-child::before {
+  .projects > li:first-child::before {
     top: 0;
     bottom: auto;
   }
@@ -156,23 +179,63 @@ const items = await Promise.all(
     height: auto;
   }
 
-  /* wide screens: text, then the photo beside it at about a third of the width */
+  /* ---------- entries inside a project (e.g. single films) ---------- */
+  .entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* entries are separated by space only */
+  .entry + .entry {
+    margin-top: 1.75em;
+  }
+  .project-text > :global(:not(.entries)) + .entries {
+    margin-top: 1.5em; /* space between an intro text and the entries */
+  }
+  .entry h3 {
+    margin: 0 0 0.4em;
+    color: var(--color-heading);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .entry-text :global(p) {
+    margin: 0 0 0.35em;
+  }
+  .entry-text :global(a) {
+    color: inherit;
+  }
+  .entry :global(.entry-image) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* wide screens: a small photo on the left (a quarter of the width), the text beside it;
+     the same for a single project and for each entry */
   @media (min-width: 601px) {
-    .project-body.has-image {
+    .project-body.has-image,
+    .entry.has-image {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      gap: clamp(24px, 4vw, 56px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      gap: clamp(16px, 2.5vw, 32px);
       align-items: start;
     }
-    .project-body :global(.project-image) {
-      margin-top: 0.3em;
+    .project-body :global(.project-image),
+    .entry :global(.entry-image) {
+      margin-top: 0.2em;
     }
   }
 
-  /* phones: photo below the text */
+  /* phones: photo above the text */
   @media (max-width: 600px) {
-    .project-body :global(.project-image) {
-      margin-top: 0.5em;
+    /* keep a tall photo (e.g. a film poster) from filling the whole phone screen */
+    .project-body :global(.project-image),
+    .entry :global(.entry-image) {
+      width: auto;
+      max-width: 100%;
+      max-height: 40vh;
+      margin-bottom: 0.7em;
     }
   }
 </style>

@@ -110,10 +110,35 @@ content:
         type: string
       - name: body
         label: Text
+        description: Bei Projekten mit Einträgen optional (erscheint als Einleitung über den Einträgen).
         type: rich-text
         options:
           format: markdown
           media: false
+      - name: entries
+        label: Einträge
+        description: Optional. Für Projekte mit mehreren Werken (z. B. einzelne Filme), jedes mit eigenem Titel, Foto und Text.
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Titel
+            type: string
+            required: true
+          - name: image
+            label: Foto
+            type: image
+            options:
+              media: images
+          - name: imageAlt
+            label: Bildbeschreibung (für Screenreader und Google)
+            type: string
+          - name: text
+            label: Text
+            type: rich-text
+            options:
+              format: markdown
+              media: false
       - name: hidden
         label: Projekt ausblenden
         description: Wenn aktiviert, erscheint dieses Projekt nicht auf der Website.

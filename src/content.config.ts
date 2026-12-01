@@ -32,6 +32,18 @@ const projects = defineCollection({
       title: z.string(),
       image: image().optional(),
       imageAlt: z.string().default(''),
+      // optional list of works within the project (e.g. the films of "Filmmusik Komposition"),
+      // each with its own title, photo and text (Markdown)
+      entries: z
+        .array(
+          z.object({
+            title: z.string(),
+            image: image().optional(),
+            imageAlt: z.string().default(''),
+            text: z.string().default(''),
+          }),
+        )
+        .default([]),
       hidden: z.boolean().default(false), // true = project is left out of the built page
     }),
 });
