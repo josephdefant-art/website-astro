@@ -144,7 +144,8 @@ const items = await Promise.all(
     font-weight: 800;
     line-height: 1;
   }
-  .project summary:hover .title {
+  /* underline on hover only for closed projects (an open one, or a tapped one on phones, stays plain) */
+  .project:not([open]) summary:hover .title {
     text-decoration-line: underline;
   }
   .project:not([open]) summary:hover::after {
