@@ -12,8 +12,8 @@ justify: true
 ---
 Joseph Defant, geboren 1994, ist ein in Köln lebender Cellist.
 
-Seinen ersten Unterricht erhielt er mit 8 Jahren. Von 2013 bis 2015 war Joseph Defant Mitglied der Orchesterakademie des Philharmonischen Orchesters Kiel. Nach dem Abitur zog er nach Frankfurt am Main, wo er an der Hochschule für Musik und darstellende Kunst zunächst bei Prof. Susanne Müller-Hornbach, später bei Prof. Michael Sanderling studierte. Bei ihm absolvierte er 2020 seinen Bachelor-, sowie 2022 seinen Masterabschluss.  
-Weitere wichtige künstlerische Impulse erhielt er unter anderem von David Geringas, Troels Svane, Joseph Schwab, Daniel Müller-Schott, sowie Petra Müllejans.  
+Seinen ersten Unterricht erhielt er mit 8 Jahren. Von 2013 bis 2015 war Joseph Defant Mitglied der Orchesterakademie des Philharmonischen Orchesters Kiel. Nach dem Abitur zog er nach Frankfurt am Main, wo er an der Hochschule für Musik und darstellende Kunst zunächst bei Prof. Susanne Müller-Hornbach, später bei Prof. Michael Sanderling studierte. Bei ihm absolvierte er 2020 seinen Bachelor- sowie 2022 seinen Masterabschluss.  
+Weitere wichtige künstlerische Impulse erhielt er unter anderem von David Geringas, Troels Svane, Joseph Schwab, Daniel Müller-Schott sowie Petra Müllejans.  
 Darüber hinaus erhielt Joseph Defant regelmäßig Barockcello-Unterricht von Prof. Kristin von der Goltz und beschäftigt sich bis heute intensiv mit historischer Aufführungspraxis.
 
 Seit 2021 ist Joseph Defant festes Mitglied des preisgekrönten Kammerorchesters ensemble reflektor, das höchste musikalische Ansprüche mit vielseitigen Konzertformaten und innovativen künstlerischen Konzepten verbindet.  

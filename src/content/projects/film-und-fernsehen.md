@@ -11,7 +11,7 @@ entries:
 
       Deutschland / 2026
 
-      Fernsehserie, Staffel 5, Folge 7&8
+      Fernsehserie, Staffel 5, Folgen 7 und 8
 
       Regie: Achim von Borries
   - title: "The Amateur"

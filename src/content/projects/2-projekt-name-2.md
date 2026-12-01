@@ -8,13 +8,13 @@ entries:
     imageAlt: "Beispielbild für Bruder muss los"
     text: |-
       „Von da, wo man weggeht, versteht kaum einer, warum man geht. Und da, wo man hingeht, versteht keiner, wer man ist.“  
-      Die Filmemacher*in Stella Traub begleitet ihren kleinen Bruder in seinen letzten vier Wochen im einstigen, gemeinsamen Heimatdorf. Er will nach Berlin, das Abitur nachholen, studieren – während er mit seinen Freund*innen, die er zurücklassen wird, die letzten Sommertage verbringt, fragt sich die Filmemacherin, ob sie denn selbst je angekommen sei. Ein Koffer, Schiffe auf dem Neckar und die Frage, ob und wie man eine prekäre soziale Herkunft hinter sich lassen kann.
+      Die Filmemacher\*in Stella Traub begleitet ihren kleinen Bruder in seinen letzten vier Wochen im einstigen, gemeinsamen Heimatdorf. Er will nach Berlin, das Abitur nachholen, studieren – während er mit seinen Freund\*innen, die er zurücklassen wird, die letzten Sommertage verbringt, fragt sich die Filmemacherin, ob sie denn selbst je angekommen sei. Ein Koffer, Schiffe auf dem Neckar und die Frage, ob und wie man eine prekäre soziale Herkunft hinter sich lassen kann.
 
       Deutschland / 2022
 
       Dokumentarfilm, 30 Minuten
 
-      Regie: Stelle Traub
+      Regie: Stella Traub
   - title: "Gott ist ein Käfer"
     image: ../../assets/images/beispiel-gott-ist-ein-kaefer.svg
     imageAlt: "Beispielbild für Gott ist ein Käfer"
