@@ -169,6 +169,30 @@ content:
         label: Instagram-Link
         type: string
 
+  - name: legal
+    label: Rechtliches
+    description: Impressum und Datenschutzerklärung. Erreichbar über die Links ganz unten auf der Website.
+    type: collection
+    path: src/content/legal
+    view:
+      primary: title
+      fields: [title]
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: title
+        label: Überschrift
+        type: string
+        required: true
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          format: markdown
+          media: false
+
   - name: colors
     label: Farben
     description: Die Farben der Website. Hex-Farbcode, z. B. #ff5500. Änderungen gelten überall, wo die Farbe verwendet wird.

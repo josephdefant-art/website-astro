@@ -48,4 +48,13 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { sections, projects };
+// Legal pages (Impressum, Datenschutz): one Markdown file each in src/content/legal,
+// published at /<file name>, e.g. /impressum
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string(),
+  }),
+});
+
+export const collections = { sections, projects, legal };

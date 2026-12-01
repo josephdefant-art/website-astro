@@ -2,12 +2,15 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import colors from '../data/colors.json';
+import LegalLinks from '../components/LegalLinks.astro';
 
 interface Props {
   title: string;
   description: string;
+  /** footer with the Impressum/Datenschutz links; the start page has them in Kontakt instead */
+  footer?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, footer = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // every colour of the site, from src/data/colors.json, as --color-<name> (e.g. --color-orange)
 const colorVars = `:root{${Object.entries(colors).map(([name, value]) => `--color-${name}:${value};`).join('')}}`;
@@ -35,5 +38,12 @@ const colorVars = `:root{${Object.entries(colors).map(([name, value]) => `--colo
     <main id="main">
       <slot />
     </main>
+    {
+      footer && (
+        <footer class="site-footer">
+          <LegalLinks />
+        </footer>
+      )
+    }
   </body>
 </html>

@@ -123,3 +123,9 @@ figure {
     height: auto;
   }
 }
+
+/* ---------- Footer of the Impressum/Datenschutz pages ---------- */
+.site-footer {
+  padding: 18px 8%;
+  background: var(--color-cream);
+}

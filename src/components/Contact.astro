@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import contactImage from '../assets/images/IMG_0756.jpg';
 import contact from '../data/contact.json';
+import LegalLinks from './LegalLinks.astro';
 ---
 
 <section id="kontakt" class="row contact" style="--bg:var(--color-cream); --cols: 55% auto">
@@ -47,6 +48,7 @@ import contact from '../data/contact.json';
       </li>
     </ul>
   </div>
+  <LegalLinks class="contact-legal" />
 </section>
 
 <style>
@@ -81,6 +83,14 @@ import contact from '../data/contact.json';
   }
   /* desktop: photo crops to fill the left side */
   @media (min-width: 601px) {
+    /* Impressum/Datenschutz: bottom right of the text column */
+    .contact > :global(.contact-legal) {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: end;
+      justify-self: end;
+      padding: 0 8% clamp(24px, 3vw, 40px);
+    }
     .contact .media img {
       object-position: center 30%;
     }
@@ -89,6 +99,13 @@ import contact from '../data/contact.json';
   @media (max-width: 600px) {
     .contact {
       grid-template-columns: 100%;
+    }
+    /* Impressum/Datenschutz: below the photo, on the right */
+    .contact > :global(.contact-legal) {
+      grid-column: 1;
+      grid-row: 2;
+      justify-self: end;
+      padding: 14px 24px;
     }
     .contact > .media,
     .contact > .text {
