@@ -3,7 +3,7 @@ title: Filmmusik Komposition
 order: 4
 entries:
   - title: Bruder muss los
-    image: ../../assets/images/beispiel-bruder-muss-los.svg
+    image: ../../assets/images/img-2287.jpeg
     imageAlt: Beispielbild für Bruder muss los
     text: >-
       „Von da, wo man weggeht, versteht kaum einer, warum man geht. Und da, wo
