@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import ProjectList from '../components/ProjectList.astro';
 import Contact from '../components/Contact.astro';
+import contact from '../data/contact.json';
 
 // sections with `hidden: true` in their frontmatter are not built at all
 const sections = (await getCollection('sections', ({ data }) => !data.hidden)).sort(
@@ -16,6 +17,39 @@ const leftTextBefore = sections
   .slice(0, projekteIndex)
   .reverse()
   .find((s) => s.data.imageSide === 'right');
+
+// Structured data for search engines (schema.org): who this site is about. Not visible on the page.
+// Only facts that are also on the site; `sameAs` lists other profiles of the same person.
+const site = 'https://josephdefant.de/';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site}#person`,
+      name: 'Joseph Defant',
+      url: site,
+      jobTitle: 'Cellist',
+      description: 'Cellist aus Köln: Konzerte, Kammermusik, Filmmusik und Cellounterricht.',
+      birthDate: '1994',
+      homeLocation: { '@type': 'Place', name: 'Köln' },
+      memberOf: { '@type': 'MusicGroup', name: 'ensemble reflektor', url: 'https://www.ensemble-reflektor.de' },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Hochschule für Musik und Darstellende Kunst Frankfurt am Main',
+      },
+      sameAs: [contact.instagramUrl],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}#website`,
+      url: site,
+      name: 'Joseph Defant',
+      inLanguage: 'de',
+      about: { '@id': `${site}#person` },
+    },
+  ],
+};
 ---
 
 <Base
@@ -23,6 +57,7 @@ const leftTextBefore = sections
   title="Joseph Defant – Violoncello"
   description="Joseph Defant, Cellist aus Köln: Biografie, Cellounterricht, Projekte und Kontakt."
 >
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
   <Hero />
   {
     sections.map((entry) => (

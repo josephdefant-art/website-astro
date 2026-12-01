@@ -12,6 +12,9 @@ interface Props {
 }
 const { title, description, footer = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// preview picture when a link to the site is shared (WhatsApp, Instagram, ...): public/og-image.jpg,
+// a 1200 × 630 picture of the top of the start page (name + photo). Replace that file to change it.
+const previewUrl = new URL('/og-image.jpg', Astro.site);
 // every colour of the site, from src/data/colors.json, as --color-<name> (e.g. --color-orange)
 const colorVars = `:root{${Object.entries(colors).map(([name, value]) => `--color-${name}:${value};`).join('')}}`;
 ---
@@ -28,9 +31,16 @@ const colorVars = `:root{${Object.entries(colors).map(([name, value]) => `--colo
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Joseph Defant" />
+    <meta property="og:image" content={previewUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Joseph Defant – violoncello" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:locale" content="de_DE" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
     <style is:inline set:html={colorVars} />
   </head>
   <body>
