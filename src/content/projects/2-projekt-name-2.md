@@ -26,7 +26,7 @@ entries:
 
       Regie: Stella Traub
   - title: Gott ist ein Käfer
-    image: ../../assets/images/beispiel-gott-ist-ein-kaefer.svg
+    image: ../../assets/images/img-2285.jpeg
     imageAlt: Beispielbild für Gott ist ein Käfer
     text: >-
       Aline hat Grafikdesign studiert und beginnt jetzt widerwillig ein
