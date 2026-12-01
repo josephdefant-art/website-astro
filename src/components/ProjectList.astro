@@ -160,12 +160,19 @@ const items = await Promise.all(
   }
 
   /* ---------- the open project ---------- */
-  /* never taller than the screen (minus the title above it): longer projects scroll inside */
   .project-body {
-    max-height: calc(100vh - 110px);
-    max-height: calc(100dvh - 110px);
-    overflow-y: auto; /* at the end of a project, scrolling carries on down the page */
-    padding: 0.4em 0.75em 2em 0;
+    padding: 0.4em 0 2em;
+  }
+  /* wide screens: never taller than the screen (minus the title above it); longer projects scroll
+     inside, and at the end scrolling carries on down the page. Not on phones: there a swipe can't
+     pass from an inner scroll area to the page, so an open project simply scrolls with the page. */
+  @media (min-width: 601px) {
+    .project-body {
+      max-height: calc(100vh - 110px);
+      max-height: calc(100dvh - 110px);
+      overflow-y: auto;
+      padding-right: 0.75em;
+    }
   }
   .project-text > :global(:first-child) {
     margin-top: 0;
