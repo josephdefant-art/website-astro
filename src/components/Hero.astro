@@ -60,7 +60,11 @@ import heroImage from '../assets/images/IMG_0754.jpg';
     .hero-subtitle {
       --name-size: min(105px, 19vw);
     }
+    /* phones: name and "violoncello" form one left-aligned block, centred as a whole */
     .hero .text {
+      justify-self: center;
+      width: fit-content;
+      padding-inline: 0;
       padding-bottom: clamp(24px, 3vw, 40px);
     }
     /* photo + name always fit together on the first screen */
