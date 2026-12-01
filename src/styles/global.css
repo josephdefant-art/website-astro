@@ -129,3 +129,8 @@ figure {
   padding: 18px 8%;
   background: var(--color-cream);
 }
+@media (max-width: 600px) {
+  .site-footer .legal-links {
+    justify-content: center;
+  }
+}
