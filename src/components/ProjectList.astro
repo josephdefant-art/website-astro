@@ -60,13 +60,32 @@ const items = await Promise.all(
 
 <style>
   .projects {
+    --line: rgba(0, 0, 0, 0.28);
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 2px solid #000;
   }
+  /* lines between projects start at the text and run on to the right edge of the section */
   .projects li {
-    border-bottom: 2px solid #000;
+    position: relative;
+  }
+  .projects li::after,
+  .projects li:first-child::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: -100vw;
+    bottom: 0;
+    height: 2px;
+    background: var(--line);
+  }
+  .projects li:first-child::before {
+    top: 0;
+    bottom: auto;
+  }
+  /* keep the overlong lines from widening the page */
+  :global(section:has(.projects)) {
+    overflow-x: clip;
   }
 
   /* ---------- the title line ---------- */
@@ -97,6 +116,7 @@ const items = await Promise.all(
   .project summary::after {
     content: '+';
     padding-left: 1rem;
+    color: var(--line); /* same colour as the lines */
     font-size: 22px;
     font-weight: 800;
     line-height: 1;
