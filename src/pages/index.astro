@@ -10,6 +10,12 @@ import Contact from '../components/Contact.astro';
 const sections = (await getCollection('sections', ({ data }) => !data.hidden)).sort(
   (a, b) => a.data.order - b.data.order,
 );
+// PROJEKTE has no photo; its heading lines up with the last section before it whose text is on the left
+const projekteIndex = sections.findIndex((s) => s.id === '3-projekte');
+const leftTextBefore = sections
+  .slice(0, projekteIndex)
+  .reverse()
+  .find((s) => s.data.imageSide === 'right');
 ---
 
 <Base
@@ -19,7 +25,13 @@ const sections = (await getCollection('sections', ({ data }) => !data.hidden)).s
   <Hero />
   {
     sections.map((entry) => (
-      <Section entry={entry}>{entry.id === '3-projekte' && <ProjectList />}</Section>
+      entry.id === '3-projekte' ? (
+        <Section entry={entry} noMedia alignWith={leftTextBefore?.data.imageWidth}>
+          <ProjectList />
+        </Section>
+      ) : (
+        <Section entry={entry} />
+      )
     ))
   }
   <Contact />

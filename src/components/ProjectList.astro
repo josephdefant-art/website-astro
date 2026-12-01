@@ -8,77 +8,151 @@ const items = await Promise.all(
 );
 ---
 
-<div class="projects">
+<!--
+  A list of project titles in large type. Clicking a title opens the project right below it:
+  the text first, the photo as a smaller supporting picture (beside the text on wide screens, below it on phones).
+  Opening one project closes the one that was open (name="projekte").
+-->
+<ol class="projects">
   {
     items.map(({ data, Content }) => (
-      <details class="project">
-        <summary>
-          <span>{data.title}</span>
-        </summary>
-        <div class="project-body">
-          {data.image && (
-            <Image
-              src={data.image}
-              alt={data.imageAlt}
-              widths={[480, 800, 1200]}
-              sizes="(max-width: 600px) 90vw, 50vw"
-              class="project-image"
-            />
-          )}
-          <Content />
-        </div>
-      </details>
+      <li>
+        <details class="project" name="projekte">
+          <summary>
+            <span class="title">{data.title}</span>
+          </summary>
+          <div class:list={['project-body', { 'has-image': data.image }]}>
+            <div class="project-text">
+              <Content />
+            </div>
+            {data.image && (
+              <Image
+                src={data.image}
+                alt={data.imageAlt}
+                widths={[400, 600, 900]}
+                sizes="(max-width: 600px) 90vw, 28vw"
+                class="project-image"
+              />
+            )}
+          </div>
+        </details>
+      </li>
     ))
   }
-</div>
+</ol>
+
+<script>
+  // When a project is opened, bring its title to the top of the screen. Without this, closing a long
+  // project above it pushes the newly opened one out of view.
+  for (const project of document.querySelectorAll<HTMLDetailsElement>('.projects .project')) {
+    let clicked = false;
+    project.querySelector('summary')!.addEventListener('click', () => (clicked = true));
+    project.addEventListener('toggle', () => {
+      if (project.open) project.querySelector('.project-body')!.scrollTop = 0;
+      if (project.open && clicked) {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        project.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      }
+      clicked = false;
+    });
+  }
+</script>
 
 <style>
   .projects {
+    margin: 0;
+    padding: 0;
+    list-style: none;
     border-top: 2px solid #000;
   }
-  .project {
+  .projects li {
     border-bottom: 2px solid #000;
   }
+
+  /* ---------- the title line ---------- */
+  .project {
+    scroll-margin-top: 12px; /* a little room above the title when it is scrolled to the top */
+  }
   .project summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.7em 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    padding: 0.55em 0;
     cursor: pointer;
     list-style: none;
-    font-size: 1.25rem;
-    font-weight: 900;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
   }
   .project summary::-webkit-details-marker {
     display: none;
   }
-  /* plus sign that turns into a minus when open */
+  .title {
+    color: #1a202c;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.15em;
+  }
+  /* marker on the right: + closed, → on hover, − open */
   .project summary::after {
-    content: '';
-    flex: none;
-    width: 0.8em;
-    height: 0.8em;
-    background:
-      linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat,
-      linear-gradient(currentColor, currentColor) center / 3px 100% no-repeat;
-    transition: transform 0.2s ease;
+    content: '+';
+    padding-left: 1rem;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .project summary:hover .title {
+    text-decoration-line: underline;
+  }
+  .project:not([open]) summary:hover::after {
+    content: '→';
   }
   .project[open] summary::after {
-    background: linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat;
+    content: '−';
   }
   .project summary:focus-visible {
     outline: 2px solid #000;
     outline-offset: 4px;
   }
+
+  /* ---------- the open project ---------- */
+  /* never taller than the screen (minus the title above it): longer projects scroll inside */
   .project-body {
-    padding: 0.25em 0 1.25em;
+    max-height: calc(100vh - 110px);
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto; /* at the end of a project, scrolling carries on down the page */
+    padding: 0.4em 0.75em 2em 0;
+  }
+  .project-text > :global(:first-child) {
+    margin-top: 0;
+  }
+  /* headings inside a project's text (e.g. film titles): smaller than the project title */
+  .project-text :global(h2) {
+    margin: 1.2em 0 0.4em;
+    font-size: 1.2rem;
   }
   .project-body :global(.project-image) {
     width: 100%;
     height: auto;
-    margin-bottom: 1em;
+  }
+
+  /* wide screens: text, then the photo beside it at about a third of the width */
+  @media (min-width: 601px) {
+    .project-body.has-image {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+    .project-body :global(.project-image) {
+      margin-top: 0.3em;
+    }
+  }
+
+  /* phones: photo below the text */
+  @media (max-width: 600px) {
+    .project-body :global(.project-image) {
+      margin-top: 0.5em;
+    }
   }
 </style>

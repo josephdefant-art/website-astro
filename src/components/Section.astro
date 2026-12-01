@@ -4,17 +4,26 @@ import { render, type CollectionEntry } from 'astro:content';
 
 interface Props {
   entry: CollectionEntry<'sections'>;
+  /** no photo side at all: the text takes the whole row (used by PROJEKTE) */
+  noMedia?: boolean;
+  /**
+   * With noMedia: the photo width (e.g. "33%") of a section whose text is on the left.
+   * The text then starts at the same distance from the left edge as that section's heading.
+   */
+  alignWith?: string;
 }
-const { entry } = Astro.props;
+const { entry, noMedia = false, alignWith } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
-const cols = d.imageSide === 'left' ? `${d.imageWidth} auto` : `auto ${d.imageWidth}`;
+const cols = noMedia ? '100%' : d.imageSide === 'left' ? `${d.imageWidth} auto` : `auto ${d.imageWidth}`;
 const id = entry.id.replace(/^\d+-/, '');
+// the text padding is 8% of the text column; a full-width column needs a smaller share to match
+const inset = noMedia && alignWith ? `${(8 * (100 - parseFloat(alignWith))) / 100}%` : undefined;
 ---
 
 <section id={id} class="row" style={`--bg:${d.background}; --cols:${cols}`}>
   {
-    d.image ? (
+    noMedia ? null : d.image ? (
       <figure class={`media media-${d.imageSide}`}>
         <Image
           src={d.image}
@@ -28,7 +37,7 @@ const id = entry.id.replace(/^\d+-/, '');
       <div class={`media media-${d.imageSide} media-empty`} aria-hidden="true" />
     )
   }
-  <div class:list={['text', { justify: d.justify }]}>
+  <div class:list={['text', { justify: d.justify, inset }]} style={inset && `--inset:${inset}`}>
     <h2>{d.title}</h2>
     <Content />
     <slot />
@@ -43,6 +52,11 @@ const id = entry.id.replace(/^\d+-/, '');
   @media (max-width: 600px) {
     .media-empty {
       display: none;
+    }
+  }
+  @media (min-width: 601px) {
+    .row .text.inset {
+      padding-inline: var(--inset);
     }
   }
 </style>
