@@ -25,6 +25,9 @@ entries:
 
 
       Regie: Stella Traub
+
+
+      Musik: Joseph Defant
   - title: Gott ist ein Käfer
     image: ../../assets/images/img-2289.jpeg
     imageAlt: Beispielbild für Gott ist ein Käfer
@@ -49,6 +52,9 @@ entries:
 
 
       Regie: Felix Hermann
+
+
+      Musik: Joseph Defant
   - title: Begegnung
     image: ../../assets/images/img-2283.jpeg
     imageAlt: Beispielbild für Begegnung
@@ -67,5 +73,8 @@ entries:
 
 
       Regie: Jakob Defant
+
+
+      Musik: Joseph Defant
 hidden: false
 ---
