@@ -11,8 +11,8 @@ html {
 
 body {
   margin: 0;
-  background: #f7fafc;
-  color: #000;
+  background: var(--color-page);
+  color: var(--color-text);
   font-family: 'Inter Variable', Inter, system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.6;
@@ -47,7 +47,7 @@ figure {
   display: grid;
   grid-template-columns: var(--cols);
   background: var(--bg);
-  color: #000;
+  color: var(--color-text);
 }
 
 .row .text {
@@ -57,7 +57,7 @@ figure {
 
 .row h2 {
   margin: 0 0 16px;
-  color: #1a202c;
+  color: var(--color-heading);
   font-size: 2.5rem;
   font-weight: 900;
   letter-spacing: -0.02em;

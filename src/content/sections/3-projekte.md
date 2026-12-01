@@ -2,7 +2,7 @@
 title: PROJEKTE
 hidden: false
 imagePosition: center 30%
-background: "#ffd23f"
+background: yellow
 order: 3
 imageSide: left
 imageWidth: 40%

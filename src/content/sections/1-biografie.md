@@ -4,7 +4,7 @@ hidden: false
 image: ../../assets/images/IMG_0755.jpg
 imageAlt: Joseph Defant mit seinem Cello
 imagePosition: 50% 3%
-background: "#ff6600"
+background: orange
 order: 1
 imageSide: left
 imageWidth: 44%

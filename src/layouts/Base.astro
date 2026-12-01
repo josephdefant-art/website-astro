@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/inter';
 import '../styles/global.css';
+import colors from '../data/colors.json';
 
 interface Props {
   title: string;
@@ -8,6 +9,8 @@ interface Props {
 }
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// every colour of the site, from src/data/colors.json, as --color-<name> (e.g. --color-orange)
+const colorVars = `:root{${Object.entries(colors).map(([name, value]) => `--color-${name}:${value};`).join('')}}`;
 ---
 
 <!doctype html>
@@ -25,6 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:locale" content="de_DE" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <style is:inline set:html={colorVars} />
   </head>
   <body>
     <a class="skip-link" href="#main">Zum Inhalt springen</a>

@@ -1,7 +1,7 @@
 ---
 order: 2
 title: UNTERRICHT
-background: '#0070d0'
+background: blue
 image: ../../assets/images/IMG_0752.jpg
 imageAlt: Joseph Defant mit Cellokasten
 imageSide: right

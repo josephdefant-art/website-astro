@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import heroImage from '../assets/images/IMG_0754.jpg';
 ---
 
-<section class="row hero" style="--bg:#f8f8f2; --cols: auto 45%">
+<section class="row hero" style="--bg:var(--color-cream); --cols: auto 45%">
   <div class="text">
     <h1 class="hero-name">
       <span>JOSEPH</span>
@@ -28,7 +28,7 @@ import heroImage from '../assets/images/IMG_0754.jpg';
   .hero-name {
     --name-size: min(105px, 10.5vw);
     margin: 0;
-    color: #000;
+    color: var(--color-text);
     font-size: var(--name-size);
     font-weight: 900;
     letter-spacing: -0.02em;
@@ -43,7 +43,7 @@ import heroImage from '../assets/images/IMG_0754.jpg';
   .hero-subtitle {
     --name-size: min(105px, 10.5vw);
     margin: calc(var(--name-size) * 0.12) 0 0;
-    color: #000;
+    color: var(--color-text);
     font-weight: 700;
     text-transform: lowercase;
     white-space: nowrap;

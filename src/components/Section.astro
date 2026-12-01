@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
+import colors from '../data/colors.json';
 
 interface Props {
   entry: CollectionEntry<'sections'>;
@@ -15,13 +16,15 @@ interface Props {
 const { entry, noMedia = false, alignWith } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
+// `background` is a colour name from src/data/colors.json (e.g. "orange"), or a colour code like "#ff6600"
+const bg = d.background in colors ? `var(--color-${d.background})` : d.background;
 const cols = noMedia ? '100%' : d.imageSide === 'left' ? `${d.imageWidth} auto` : `auto ${d.imageWidth}`;
 const id = entry.id.replace(/^\d+-/, '');
 // the text padding is 8% of the text column; a full-width column needs a smaller share to match
 const inset = noMedia && alignWith ? `${(8 * (100 - parseFloat(alignWith))) / 100}%` : undefined;
 ---
 
-<section id={id} class="row" style={`--bg:${d.background}; --cols:${cols}`}>
+<section id={id} class="row" style={`--bg:${bg}; --cols:${cols}`}>
   {
     noMedia ? null : d.image ? (
       <figure class={`media media-${d.imageSide}`}>
@@ -47,7 +50,7 @@ const inset = noMedia && alignWith ? `${(8 * (100 - parseFloat(alignWith))) / 10
 <style>
   /* no photo yet: keep the side as a slightly darker block on desktop, hide it on phones */
   .media-empty {
-    background: rgba(0, 0, 0, 0.08);
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
   }
   @media (max-width: 600px) {
     .media-empty {

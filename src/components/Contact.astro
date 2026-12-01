@@ -4,7 +4,7 @@ import contactImage from '../assets/images/IMG_0756.jpg';
 import contact from '../data/contact.json';
 ---
 
-<section id="kontakt" class="row contact" style="--bg:#f8f8f2; --cols: 55% auto">
+<section id="kontakt" class="row contact" style="--bg:var(--color-cream); --cols: 55% auto">
   <figure class="media media-left">
     <Image
       src={contactImage}
@@ -100,7 +100,7 @@ import contact from '../data/contact.json';
       z-index: 1;
       margin-top: calc(100vw * 1.5 * 0.53);
       padding: 16px 24px;
-      background: rgba(248, 248, 242, 0.1);
+      background: color-mix(in srgb, var(--color-cream) 10%, transparent);
       -webkit-backdrop-filter: blur(2px);
       backdrop-filter: blur(2px);
     }

@@ -53,9 +53,19 @@ content:
         type: string
       - name: background
         label: Hintergrundfarbe
-        description: Hex-Farbcode, z. B. #ff6600
-        type: string
+        description: Eine der Farben aus „Farben“. Dort lässt sich der genaue Farbton ändern.
+        type: select
         required: true
+        options:
+          values:
+            - value: orange
+              label: Orange
+            - value: blue
+              label: Blau
+            - value: yellow
+              label: Gelb
+            - value: cream
+              label: Creme
       # Layout settings, not shown in the editor but kept on save
       - name: order
         type: number
@@ -133,3 +143,38 @@ content:
       - name: instagramUrl
         label: Instagram-Link
         type: string
+
+  - name: colors
+    label: Farben
+    description: Die Farben der Website. Hex-Farbcode, z. B. #ff5500. Änderungen gelten überall, wo die Farbe verwendet wird.
+    type: file
+    path: src/data/colors.json
+    fields:
+      - name: orange
+        label: Orange
+        type: string
+        required: true
+      - name: blue
+        label: Blau
+        type: string
+        required: true
+      - name: yellow
+        label: Gelb
+        type: string
+        required: true
+      - name: cream
+        label: Creme (Start und Kontakt)
+        type: string
+        required: true
+      - name: page
+        label: Seitenhintergrund
+        type: string
+        required: true
+      - name: text
+        label: Text
+        type: string
+        required: true
+      - name: heading
+        label: Überschriften
+        type: string
+        required: true
