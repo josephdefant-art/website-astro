@@ -11,12 +11,12 @@ import contact from '../data/contact.json';
 const sections = (await getCollection('sections', ({ data }) => !data.hidden)).sort(
   (a, b) => a.data.order - b.data.order,
 );
-// PROJEKTE has no photo; its heading lines up with the last section before it whose text is on the left
+// PROJEKTE has no photo; its heading lines up with the nearest section (above or below) whose text is on the left
 const projekteIndex = sections.findIndex((s) => s.id === '3-projekte');
-const leftTextBefore = sections
-  .slice(0, projekteIndex)
-  .reverse()
-  .find((s) => s.data.imageSide === 'right');
+const leftTextNearest = sections
+  .map((s, i) => ({ s, distance: Math.abs(i - projekteIndex) }))
+  .filter(({ s }) => s.id !== '3-projekte' && s.data.imageSide === 'right')
+  .sort((a, b) => a.distance - b.distance)[0]?.s;
 
 // Structured data for search engines (schema.org): who this site is about. Not visible on the page.
 // Only facts that are also on the site; `sameAs` lists other profiles of the same person.
@@ -62,7 +62,7 @@ const structuredData = {
   {
     sections.map((entry) => (
       entry.id === '3-projekte' ? (
-        <Section entry={entry} noMedia alignWith={leftTextBefore?.data.imageWidth}>
+        <Section entry={entry} noMedia alignWith={leftTextNearest?.data.imageWidth}>
           <ProjectList />
         </Section>
       ) : (

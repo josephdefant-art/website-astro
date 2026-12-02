@@ -66,6 +66,8 @@ content:
               label: Gelb
             - value: cream
               label: Creme
+            - value: white
+              label: Weiß
       # Layout settings, not shown in the editor but kept on save
       - name: order
         type: number
@@ -212,7 +214,11 @@ content:
         type: string
         required: true
       - name: cream
-        label: Creme (Start und Kontakt)
+        label: Creme (Startbereich, Impressum, Datenschutz)
+        type: string
+        required: true
+      - name: white
+        label: Weiß (Projekte, Kontakt)
         type: string
         required: true
       - name: page
