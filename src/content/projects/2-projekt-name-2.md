@@ -4,7 +4,7 @@ order: 4
 entries:
   - title: Bruder muss los
     image: ../../assets/images/img-2286.jpeg
-    imageAlt: Beispielbild für Bruder muss los
+    imageAlt: "Filmplakat zu Bruder muss los: Hinterkopf eines jungen Mannes mit teils gebleichtem Haar vor blauem Himmel"
     text: >-
       „Von da, wo man weggeht, versteht kaum einer, warum man geht. Und da, wo
       man hingeht, versteht keiner, wer man ist.“  
@@ -30,7 +30,7 @@ entries:
       Musik: Joseph Defant
   - title: Gott ist ein Käfer
     image: ../../assets/images/img-2289.jpeg
-    imageAlt: Beispielbild für Gott ist ein Käfer
+    imageAlt: "Filmplakat zu Gott ist ein Käfer: die beiden Hauptfiguren, dazwischen eine weiße Taube"
     text: >-
       Aline hat Grafikdesign studiert und beginnt jetzt widerwillig ein
       Referendariat als Kunstlehrerin. Als sie obendrein von ihrem Freund
@@ -51,13 +51,13 @@ entries:
       Spielfilm, 79 Minuten
 
 
-      Regie: Felix Hermann
+      Regie: Felix Herrmann
 
 
       Musik: Joseph Defant
   - title: Begegnung
     image: ../../assets/images/img-2283.jpeg
-    imageAlt: Beispielbild für Begegnung
+    imageAlt: "Szenenbild aus Begegnung, schwarz-weiß: zwei Menschen am schilfbewachsenen Ufer eines Flusses"
     text: >-
       Ich war direkt neben der Autobahn. Riesige Brücken und Stromtrassen und
       dieser kleine Fluss, die Panke. Es hat geregnet und ich konnte dem
